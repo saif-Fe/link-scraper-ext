@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Scraper</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="d3.v7.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="flex flex-col h-screen p-4">
+    <div class="sticky top-0 bg-slate-50 pb-4 border-b border-slate-200 z-10">
+      <!-- View Toggle Tabs -->
+      <div class="flex mb-4 border-b border-slate-200">
+        <button id="tab-list" class="tab-btn active px-4 py-2 text-sm font-medium border-b-2 border-blue-500 text-blue-600">
+          List View
+        </button>
+        <button id="tab-tree" class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700">
+          Tree View
+        </button>
+      </div>
+
+      <!-- List View Header -->
+      <div id="list-header">
+        <div class="flex items-center justify-between mb-4">
+          <h1 class="text-xl font-semibold">Page Links</h1>
+          <div class="flex items-center gap-2">
+            <select id="download-format"
+                    class="text-sm border border-slate-200 rounded-md px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="csv">CSV</option>
+              <option value="txt">TXT</option>
+            </select>
+            <button id="download-btn"
+                    class="px-3 py-1.5 text-sm bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              Download
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" id="external-only" class="rounded border-slate-300 text-blue-500 focus:ring-blue-500">
+            External only
+          </label>
+          <input type="text" id="search" placeholder="Search links..."
+                 class="flex-1 px-3 py-1.5 text-sm border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+      </div>
+
+      <!-- Tree View Header -->
+      <div id="tree-header" class="hidden">
+        <div class="flex items-center justify-between mb-4">
+          <h1 class="text-xl font-semibold">Link Tree</h1>
+          <div class="flex items-center gap-2">
+            <button id="start-tree-btn"
+                    class="px-3 py-1.5 text-sm bg-green-500 text-white rounded-md hover:bg-green-600 transition-colors">
+              Start Tree
+            </button>
+            <button id="clear-tree-btn"
+                    class="px-3 py-1.5 text-sm bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              Clear Tree
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Explored</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-slate-300 inline-block"></span> Unexplored</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> External</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- List View Content -->
+    <div id="links-list" class="mt-4 overflow-y-auto flex-1"></div>
+
+    <!-- Tree View Content -->
+    <div id="tree-container" class="mt-4 overflow-auto flex-1 hidden">
+      <div id="tree-visualization"></div>
+    </div>
+
+    <!-- Node Details Panel (for tree view) -->
+    <div id="node-details" class="hidden mt-4 p-3 bg-white border border-slate-200 rounded-lg">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium" id="node-title">Node Details</span>
+        <button id="close-details" class="text-slate-400 hover:text-slate-600">&times;</button>
+      </div>
+      <div class="text-xs text-blue-500 break-all mb-2" id="node-url"></div>
+      <div class="text-xs text-slate-500 mb-3" id="node-stats"></div>
+      <div class="flex gap-2">
+        <button id="explore-node-btn"
+                class="flex-1 px-3 py-1.5 text-xs bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors">
+          Explore Links
+        </button>
+        <button id="open-node-btn"
+                class="flex-1 px-3 py-1.5 text-xs bg-slate-500 text-white rounded-md hover:bg-slate-600 transition-colors">
+          Open Page
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="tree-visualization.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

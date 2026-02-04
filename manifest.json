@@ -1,0 +1,25 @@
+{
+   "action": {
+      "default_title": "Open Link Scraper"
+   },
+   "background": {
+      "service_worker": "background.js",
+      "type": "module"
+   },
+   "description": "Displays all links on the current page in a side panel",
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApEN5OGJGLBd/OWKOslSwsueE3vTxEI081Dvn55bQnxaOiJLqE+uTXIriMDDfrXWQa3MNjmIiUSLVhS9EzyCAFrnVPqiabHvYh6SoWl+VgaG8zjkPWFe8c5JwRilagxj6A2xq6MukA1KcQZuT7K4jGqQGWBOtNSdWbMrSCoq+8RBtFZNqWV4VN/p9LqkEyBJM6q7JBV+0SXM3h26wsXjXQemBYgR7+kxIpIbKEsNrIZhheLq6WY+TpeN09+seegoBDA6EHII4BLIVEUpWegWKdViBcLk1kUxbu13ZuxZCgcqXP42vo88QZebP2udbGNri7rUvem3RUIuF/w3K3v1kgQIDAQAB",
+   "manifest_version": 3,
+   "name": "Link Scraper",
+   "permissions": [ "sidePanel", "scripting", "activeTab", "tabs", "storage" ],
+   "side_panel": {
+      "default_path": "sidepanel.html"
+   },
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.4.2"
+}
